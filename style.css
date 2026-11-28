@@ -90,7 +90,6 @@ button:hover{color:var(--yellow)}
 #film-watch[hidden]{display:none}
 #film-watch:hover .play-icon{border-color:var(--yellow);color:var(--yellow)}
 .film-caption{inset:auto 14% 5%;pointer-events:none}
-.film-caption .kind{display:inline-block;background:#e5e1dbe0;color:#171713;padding:.35em .65em;letter-spacing:.06em}
 #film-title{font-size:clamp(35px,4.1vw,82px);font-weight:720;max-width:20ch;line-height:1.01;margin:.15em 0 .45em;text-shadow:0 1px 8px #0003}
 #film-credit{border-top:1px solid #ffffff68;padding-top:clamp(10px,2vh,24px);margin:0;font-size:clamp(16px,1.4vw,25px)}
 #gallery-controls{right:4%;bottom:4%;display:flex;align-items:center;color:white;background:#12121099;border-radius:2px}
