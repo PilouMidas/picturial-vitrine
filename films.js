@@ -179,7 +179,6 @@ document.querySelector('.wordmark').addEventListener('click', () => {
 });
 
 const archives = [
-  ['Penser les mots', null, '', 'Philippe Beyer-Hirsch · Sélection au Festival Psy de Lorquin'],
   ['Hybridation(s)', 2023, '12 min', 'Philippe Beyer-Hirsch'],
   ['Adidas – Une histoire d’Alsace', 2006, '52 min', 'Christian Klein · France 3 Alsace'],
   ['Les Jets – Dans l’ombre des Shadows', 2004, '26 min', 'Christian Klein · France 3'],
@@ -198,7 +197,7 @@ function filmography(container, entries) {
     if (film.slug) title.href = '#film/' + film.slug;
     title.textContent = film.titre;
     const credit = document.createElement('small');
-    credit.textContent = film.realisation;
+    credit.textContent = [film.realisation, ...(film.parcours?.titre === 'Sélection' ? film.parcours.entrees : [])].filter(Boolean).join(' · ');
     name.append(title,credit);
     const duration = document.createElement('span');
     duration.textContent = film.duree || '';
@@ -208,9 +207,9 @@ function filmography(container, entries) {
 }
 filmography(document.querySelector('#histoire .archive-list'), [...films,...archives]);
 filmography(document.querySelector('#documentaires .archive-list'), [
-  ...films.filter(film => film.genre === 'Documentaire'), ...archives
+  ...catalogue.filter(film => film.genre === 'Documentaire'), ...archives
 ]);
-for (const film of [...films].sort((a,b) => (b.annee ?? 0) - (a.annee ?? 0))) {
+for (const film of [...catalogue].sort((a,b) => (b.annee ?? 0) - (a.annee ?? 0))) {
   const card = document.createElement('a');
   card.href = '#film/' + film.slug;
   const image = new Image();
@@ -221,7 +220,7 @@ for (const film of [...films].sort((a,b) => (b.annee ?? 0) - (a.annee ?? 0))) {
 }
 
 function route() {
-  const film = films.find(item => location.hash === '#film/' + item.slug);
+  const film = catalogue.find(item => location.hash === '#film/' + item.slug);
   if (player.open) player.close();
   detail.hidden = !film;
   const slug = location.hash.slice(1);
@@ -241,7 +240,7 @@ function route() {
   document.title = film ? film.titre + ' — Picturial' : 'Picturial — Les films';
   if (!film) {
     window.scrollTo(0,0);
-    if (detailFilm) {
+    if (detailFilm && films.includes(detailFilm)) {
       slider.update();
       slider.slideToLoop(films.indexOf(detailFilm), 0);
       wrapper.querySelector('a[href="#film/' + detailFilm.slug + '"]').focus({preventScroll:true});
@@ -249,10 +248,14 @@ function route() {
     return;
   }
   detailFilm = film;
+  const returnLink = document.querySelector('#return');
+  const catalogueOnly = !films.includes(film);
+  returnLink.href = catalogueOnly ? (film.genre === 'Fiction' ? '#films' : '#documentaires') : '#accueil';
+  returnLink.textContent = catalogueOnly && film.genre === 'Documentaire' ? '← Documentaires' : '← Tous les films';
   document.querySelector('#film-watch').hidden = !film.lecteur;
   const title = document.querySelector('#film-title');
   title.textContent = film.titre;
-  document.querySelector('#film-credit').textContent = film.lecteur ? film.mention : film.mention + ' · ' + film.realisation;
+  document.querySelector('#film-credit').textContent = film.slug === 'messes-basses-a-voix-haute' ? [film.mention, film.annee, film.realisation].join(' · ') : film.mention;
   document.querySelector('#film-genre').textContent = film.genre;
   const story = document.querySelector('#film-story');
   const synopsis = film.synopsis || film.description;

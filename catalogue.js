@@ -58,6 +58,7 @@ const films = [
     "description": "",
     "image": "assets/img/messes-basses/mbavh-12.webp",
     "slug": "messes-basses-a-voix-haute",
+    "annee": 2027,
     "synopsis": "Philippe Beyer-Hirsch a grandi en entendant ses parents parler alsacien, sans qu’ils lui transmettent le dialecte. En essayant de le parler à son tour, il interroge cette rupture de transmission et ce qui se joue, d’une génération à l’autre, quand une langue familiale se perd.",
     "galerie": [
       {
@@ -221,5 +222,51 @@ const films = [
     "duree": "6 min",
     "annee": 2025,
     "realisation": "Philippe Beyer-Hirsch"
+  }
+];
+
+const catalogue = [
+  ...films,
+  {
+    "titre": "Penser les maux",
+    "genre": "Documentaire",
+    "mention": "2025",
+    "image": "assets/img/penser-les-maux.webp",
+    "slug": "penser-les-maux",
+    "galerie": [],
+    "duree": "12 min",
+    "annee": 2025,
+    "realisation": "Philippe Beyer-Hirsch",
+    "parcours": {
+      "titre": "Sélection",
+      "entrees": [
+        "Festival Psy de Lorquin"
+      ]
+    }
+  },
+  {
+    "titre": "Soaperlipopette",
+    "genre": "Fiction",
+    "mention": "Un film de Philippe Beyer-Hirsch",
+    "image": "assets/img/soaperlipopette-1.webp",
+    "slug": "soaperlipopette",
+    "galerie": [
+      {
+        "image": "assets/img/soaperlipopette-2.webp",
+        "alt": "Un homme en robe noire regarde devant lui."
+      },
+      {
+        "image": "assets/img/soaperlipopette-3.webp",
+        "alt": "Un homme en costume est assis au bout d’une longue table."
+      }
+    ],
+    "duree": "4 min",
+    "realisation": "Philippe Beyer-Hirsch",
+    "parcours": {
+      "titre": "Festival",
+      "entrees": [
+        "Finaliste — Très Court Film Festival Environnement 2025"
+      ]
+    }
   }
 ];
