@@ -153,6 +153,7 @@ button:hover{color:var(--yellow)}
 @media(max-width:650px){#about-strip{grid-template-columns:1fr;padding:52px 7%;gap:23px}.about-logo{width:100px}#editorial{padding:95px 6% 50px}.archive-row{grid-template-columns:3em 1fr auto;gap:6px}.film-header #return{margin-top:56px;margin-left:0}#site-footer{padding:36px 7% 20px}}
 
 #about-strip p{text-align:justify;hyphens:auto}
+#about-strip .no-hyphens{hyphens:none}
 body:has(#home:not([hidden])) .wordmark{width:min(clamp(170px,20vw,320px),46vh)}
 body:has(#editorial:not([hidden])) .wordmark{width:clamp(104px,12vw,165px);top:18px}
 #contact-form button:disabled{opacity:.6;cursor:default}
