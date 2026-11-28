@@ -258,6 +258,7 @@ function route() {
   document.querySelector('#film-credit').textContent = film.slug === 'messes-basses-a-voix-haute' ? [film.mention, film.annee, film.realisation].join(' · ') : film.mention;
   document.querySelector('#film-genre').textContent = film.genre;
   const story = document.querySelector('#film-story');
+  story.parentElement.classList.toggle('film-notes-wide', Boolean(film.synopsisLarge));
   const synopsis = film.synopsis || film.description;
   const poster = document.querySelector('#film-poster');
   poster.hidden = !film.affiche;

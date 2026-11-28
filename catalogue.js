@@ -58,6 +58,7 @@ const films = [
     "description": "",
     "image": "assets/img/messes-basses/mbavh-12.webp",
     "slug": "messes-basses-a-voix-haute",
+    "synopsisLarge": true,
     "annee": 2027,
     "synopsis": "À Tours, aux yeux de tous, je suis « l’Alsacien ». Expert des traditions locales, ponctuant chaque phrase d’un mot de dialecte, on m’invite même à la radio pour parler du marché de Noël de Strasbourg et de ses fameux « bredeles ».\n\nMais lorsque je reviens dans ma région natale, je dois me rendre à l’évidence. Ce qui fait ma singularité aux yeux de mes proches tourangeaux n’est en fait qu’une supercherie : comment puis-je me prétendre Alsacien, alors que je ne maîtrise pas la langue de mes ancêtres ?\n\nPour comprendre pourquoi le lien linguistique s’est coupé entre ma génération et celle de mes parents, je me lance dans un tour de l’Alsace et de ses particularismes.\n\nAu fil des rencontres, je réalise que les raisons sont multiples, mais qu’il n’est pas trop tard pour reprendre le fil de la transmission.",
     "galerie": [
