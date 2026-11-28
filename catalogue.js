@@ -113,7 +113,7 @@ const films = [
   {
     "titre": "Le Blues du poulailler",
     "genre": "Documentaire",
-    "mention": "17 minutes",
+    "mention": "17 minutes – Assemblée nationale",
     "description": "",
     "image": "assets/img/poster-blues-du-poulailler-1920.webp",
     "vimeo": "https://vimeo.com/picturial/bluesdupoulailler",
@@ -171,7 +171,7 @@ const films = [
   {
     "titre": "Récréations",
     "genre": "Documentaire",
-    "mention": "26 minutes",
+    "mention": "France Design Week",
     "description": "",
     "image": "assets/img/recreations/recreations-7.jpg",
     "vimeo": "https://vimeo.com/picturial/recreation",
