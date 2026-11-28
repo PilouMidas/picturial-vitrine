@@ -1,11 +1,15 @@
 function openPlayer({ titre, vimeo, lecteur }) {
+  if (!lecteur) return;
   document.querySelector('#player-title').textContent = titre;
   document.querySelector('#vimeo-link').href = vimeo;
   const frame = document.createElement('iframe');
   frame.title = 'Lecteur Vimeo — ' + titre;
   frame.allow = 'autoplay; fullscreen; picture-in-picture';
   frame.allowFullscreen = true;
-  frame.src = lecteur + '&autoplay=1&dnt=1';
+  const url = new URL(lecteur);
+  url.searchParams.set('autoplay', '1');
+  url.searchParams.set('dnt', '1');
+  frame.src = url.href;
   screenArea.replaceChildren(frame);
   player.showModal();
 }
@@ -22,7 +26,7 @@ player.addEventListener('close', () => screenArea.replaceChildren());
 const wrapper = document.querySelector('.swiper-wrapper');
 const images = document.querySelector('#images');
 const pages = document.querySelector('#pages');
-films.forEach(({ titre, genre, mention, description, slug, image: source }, index) => {
+films.forEach(({ titre, genre, mention, description, slug, lecteur, image: source }, index) => {
   const frame = document.createElement('div');
   const image = new Image();
   image.src = source;
@@ -31,16 +35,17 @@ films.forEach(({ titre, genre, mention, description, slug, image: source }, inde
   images.append(frame);
   const slide = document.createElement('article');
   slide.className = 'swiper-slide';
-  slide.innerHTML = '<div class="copy"><p class="kind"></p><h2></h2><p class="meta"></p><div class="actions"><button type="button" class="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Voir le film</button><a class="info">En savoir plus <span aria-hidden="true">↗</span></a></div></div>';
+  slide.innerHTML = '<div class="copy"><p class="kind"></p><h2></h2><p class="meta"></p><div class="actions"><button type="button" class="watch" aria-haspopup="dialog"><span class="action-play" aria-hidden="true"></span><span class="action-label">Voir le film</span></button><a class="info"><span class="action-label">En savoir plus</span><span class="action-link" aria-hidden="true">↗</span><span class="action-details" aria-hidden="true"></span></a></div></div>';
   slide.querySelector('.kind').textContent = genre;
   slide.querySelector('h2').textContent = titre;
   slide.querySelector('.meta').textContent = mention;
-  slide.querySelector('.info').href = '#film/' + slug;
+  const info = slide.querySelector('.info');
+  info.href = '#film/' + slug;
+  info.setAttribute('aria-label', 'En savoir plus sur « ' + titre + ' »');
   const watch = slide.querySelector('.watch');
   watch.setAttribute('aria-label', 'Voir le film « ' + titre + ' »');
-  watch.addEventListener('click', () => {
-    openPlayer(films[index]);
-  });
+  if (lecteur) watch.addEventListener('click', () => openPlayer(films[index]));
+  else watch.remove();
   if (description?.trim()) {
     const summary = document.createElement('p');
     summary.className = 'description';
@@ -174,6 +179,7 @@ document.querySelector('.wordmark').addEventListener('click', () => {
 });
 
 const archives = [
+  ['Penser les mots', null, '', 'Philippe Beyer-Hirsch · Sélection au Festival Psy de Lorquin'],
   ['Hybridation(s)', 2023, '12 min', 'Philippe Beyer-Hirsch'],
   ['Adidas – Une histoire d’Alsace', 2006, '52 min', 'Christian Klein · France 3 Alsace'],
   ['Les Jets – Dans l’ombre des Shadows', 2004, '26 min', 'Christian Klein · France 3'],
@@ -182,11 +188,11 @@ const archives = [
   ['Val d’Isère : Les XVI J.O. d’Hiver', 1992, '52 min', 'Christian Klein · France 3 Alsace']
 ].map(([titre, annee, duree, realisation]) => ({titre, annee, duree, realisation}));
 function filmography(container, entries) {
-  for (const film of [...entries].sort((a,b) => b.annee - a.annee)) {
+  for (const film of [...entries].sort((a,b) => (b.annee ?? 0) - (a.annee ?? 0))) {
     const row = document.createElement('div');
     row.className = 'archive-row';
     const year = document.createElement('span');
-    year.textContent = film.annee;
+    year.textContent = film.annee ?? '';
     const name = document.createElement('div');
     const title = document.createElement(film.slug ? 'a' : 'strong');
     if (film.slug) title.href = '#film/' + film.slug;
@@ -195,14 +201,16 @@ function filmography(container, entries) {
     credit.textContent = film.realisation;
     name.append(title,credit);
     const duration = document.createElement('span');
-    duration.textContent = film.duree;
+    duration.textContent = film.duree || '';
     row.append(year,name,duration);
     container.append(row);
   }
 }
 filmography(document.querySelector('#histoire .archive-list'), [...films,...archives]);
-filmography(document.querySelector('#documentaires .archive-list'), archives);
-for (const film of [...films].sort((a,b) => b.annee - a.annee)) {
+filmography(document.querySelector('#documentaires .archive-list'), [
+  ...films.filter(film => film.genre === 'Documentaire'), ...archives
+]);
+for (const film of [...films].sort((a,b) => (b.annee ?? 0) - (a.annee ?? 0))) {
   const card = document.createElement('a');
   card.href = '#film/' + film.slug;
   const image = new Image();
@@ -241,9 +249,10 @@ function route() {
     return;
   }
   detailFilm = film;
+  document.querySelector('#film-watch').hidden = !film.lecteur;
   const title = document.querySelector('#film-title');
   title.textContent = film.titre;
-  document.querySelector('#film-credit').textContent = film.mention;
+  document.querySelector('#film-credit').textContent = film.lecteur ? film.mention : film.mention + ' · ' + film.realisation;
   document.querySelector('#film-genre').textContent = film.genre;
   const story = document.querySelector('#film-story');
   const synopsis = film.synopsis || film.description;
