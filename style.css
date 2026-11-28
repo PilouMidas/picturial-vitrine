@@ -139,6 +139,7 @@ button:hover{color:var(--yellow)}
 #editorial h1{font-size:clamp(44px,6vw,90px);margin-bottom:.55em}
 #editorial h2{font-size:clamp(27px,3vw,40px);margin:1.5em 0 .6em}
 .narrative{max-width:75ch}
+.captation-photo{display:block;width:100%;height:auto;margin-bottom:clamp(22px,4vw,48px)}
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:28px}
 .catalog-grid a{display:grid;gap:8px;max-width:640px;font-size:22px;font-weight:600}
 .catalog-grid img{width:100%;aspect-ratio:16/9;object-fit:cover}
