@@ -104,7 +104,7 @@ button:hover{color:var(--yellow)}
 .film-notes{max-width:66ch}
 .film-notes section:not([hidden]) ~ section{margin-top:26px}
 .film-notes h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c5c1ba;font-weight:500}
-#film-story p{font:400 clamp(17px,1.27vw,23px)/1.62 Instrument,Arial,sans-serif;margin:.65em 0 0}
+#film-story p{font:400 clamp(17px,1.27vw,23px)/1.62 Instrument,Arial,sans-serif;margin:.65em 0 0;white-space:pre-line}
 @media(max-width:650px){#film-dossier{padding:34px 6%;flex-direction:column;gap:24px}#film-poster{width:min(52%,220px)}}
 @media(max-width:750px){.film-caption{inset:auto 6% 5%}.wordmark{width:min(34vw,180px)}#return{font-size:13px}#gallery-controls{bottom:auto;top:21%;right:4%}}
 @media(max-height:500px) and (orientation:landscape){#film-watch{top:40%}.film-caption{bottom:3%}#film-title{font-size:32px}}
