@@ -4,7 +4,7 @@ const films = [
     "genre": "Documentaire",
     "mention": "France Design Week",
     "description": "",
-    "image": "assets/img/poster-objet-retrouve-1920.webp",
+    "image": "assets/img/objet-retrouve/objet-retrouve-3.jpg",
     "vimeo": "https://vimeo.com/picturial/objetretrouve",
     "lecteur": "https://player.vimeo.com/video/774185263?h=440a590aba",
     "slug": "objet-retrouve",
