@@ -11,10 +11,6 @@ const films = [
     "synopsis": "De délaissés domestiques à mobilier design, l’itinéraire de meubles surcyclés.",
     "galerie": [
       {
-        "image": "assets/img/objet-retrouve/objet-retrouve-3.jpg",
-        "alt": "Vidéogramme 3 du film « Objet (re)trouvé »."
-      },
-      {
         "image": "assets/img/objet-retrouve/objet-retrouve-5.jpg",
         "alt": "Vidéogramme 5 du film « Objet (re)trouvé »."
       },
@@ -32,9 +28,40 @@ const films = [
     "realisation": "Philippe Beyer-Hirsch"
   },
   {
+    "titre": "Messes basses à voix haute",
+    "genre": "Documentaire",
+    "mention": "En cours de production",
+    "description": "",
+    "image": "assets/img/messes-basses/mbavh-12.webp",
+    "slug": "messes-basses-a-voix-haute",
+    "synopsisLarge": true,
+    "annee": 2027,
+    "synopsis": "À Tours, aux yeux de tous, je suis « l’Alsacien ». Expert des traditions locales, ponctuant chaque phrase d’un mot de dialecte, on m’invite même à la radio pour parler du marché de Noël de Strasbourg et de ses fameux « bredeles ».\n\nMais lorsque je reviens dans ma région natale, je dois me rendre à l’évidence. Ce qui fait ma singularité aux yeux de mes proches tourangeaux n’est en fait qu’une supercherie : comment puis-je me prétendre Alsacien, alors que je ne maîtrise pas la langue de mes ancêtres ?\n\nPour comprendre pourquoi le lien linguistique s’est coupé entre ma génération et celle de mes parents, je me lance dans un tour de l’Alsace et de ses particularismes.\n\nAu fil des rencontres, je réalise que les raisons sont multiples, mais qu’il n’est pas trop tard pour reprendre le fil de la transmission.",
+    "galerie": [
+      {
+        "image": "assets/img/messes-basses/mbavh-08.webp",
+        "alt": "Un homme assis sur un muret face à la ville."
+      },
+      {
+        "image": "assets/img/messes-basses/mbavh-01.webp",
+        "alt": "Des objets alsaciens devant une écharpe du Racing Club de Strasbourg."
+      },
+      {
+        "image": "assets/img/messes-basses/mbavh-04.webp",
+        "alt": "Une roulette découpe une tarte flambée."
+      },
+      {
+        "image": "assets/img/messes-basses/mbavh-06.webp",
+        "alt": "Une affiche annonce une réunion des non-dialectophones anonymes."
+      }
+    ],
+    "duree": "52 min",
+    "realisation": "Philippe Beyer-Hirsch"
+  },
+  {
     "titre": "Le Blues du poulailler",
     "genre": "Documentaire",
-    "mention": "17 minutes",
+    "mention": "17 minutes – Assemblée nationale",
     "description": "",
     "image": "assets/img/poster-blues-du-poulailler-1920.webp",
     "vimeo": "https://vimeo.com/picturial/bluesdupoulailler",
@@ -92,7 +119,7 @@ const films = [
   {
     "titre": "Récréations",
     "genre": "Documentaire",
-    "mention": "26 minutes",
+    "mention": "France Design Week",
     "description": "",
     "image": "assets/img/recreations/recreations-7.jpg",
     "vimeo": "https://vimeo.com/picturial/recreation",
@@ -199,11 +226,48 @@ const films = [
   }
 ];
 
-const carouselFilms = [
-  films[0],
+const catalogue = [
+  ...films,
   {
-    titre: 'Messes basses à voix haute',
-    image: 'assets/img/poster-messes-basses-a-voix-haute-1920.webp'
+    "titre": "Penser les maux",
+    "genre": "Documentaire",
+    "mention": "2025",
+    "image": "assets/img/penser-les-maux.webp",
+    "slug": "penser-les-maux",
+    "galerie": [],
+    "duree": "12 min",
+    "annee": 2025,
+    "realisation": "Philippe Beyer-Hirsch",
+    "parcours": {
+      "titre": "Sélection",
+      "entrees": [
+        "Festival Psy de Lorquin"
+      ]
+    }
   },
-  ...films.slice(1)
+  {
+    "titre": "Soaperlipopette",
+    "genre": "Fiction",
+    "mention": "Un film de Philippe Beyer-Hirsch",
+    "image": "assets/img/soaperlipopette-1.webp",
+    "slug": "soaperlipopette",
+    "galerie": [
+      {
+        "image": "assets/img/soaperlipopette-2.webp",
+        "alt": "Un homme en robe noire regarde devant lui."
+      },
+      {
+        "image": "assets/img/soaperlipopette-3.webp",
+        "alt": "Un homme en costume est assis au bout d’une longue table."
+      }
+    ],
+    "duree": "4 min",
+    "realisation": "Philippe Beyer-Hirsch",
+    "parcours": {
+      "titre": "Festival",
+      "entrees": [
+        "Finaliste — Très Court Film Festival Environnement 2025"
+      ]
+    }
+  }
 ];
