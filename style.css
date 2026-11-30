@@ -24,6 +24,7 @@ body{margin:0;color:white;background:#111;font-family:Instrument,Arial,sans-seri
 .swiper-slide-next .copy{opacity:.44;width:calc(100vw - var(--left) - var(--step) - 2 * var(--pad))}
 .kind{margin:0 0 .65em;color:#ffca59;font-size:clamp(10px,.8vw,14px);letter-spacing:.18em;text-transform:uppercase;font-weight:650}
 h1,h2{margin:0;font-size:clamp(30px,3.5vw,76px);line-height:1.02;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
+.swiper-slide-next h2{font-size:clamp(19px,2.2vw,48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.15em;margin-bottom:-.15em}
 .meta{margin:.6em 0 1.15em;font-size:clamp(13px,1.1vw,20px)}
 .description{display:none;margin:0 0 1em;max-width:50ch;font-size:clamp(14px,1.1vw,19px);line-height:1.4;overflow-wrap:anywhere}
 .swiper-slide-active .description{display:block}
