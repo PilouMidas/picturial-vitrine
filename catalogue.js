@@ -1,57 +1,5 @@
 const films = [
   {
-    "titre": "Tristan",
-    "genre": "Fiction",
-    "mention": "Un film de Mallory Grolleau",
-    "description": "",
-    "image": "assets/img/poster-tristan-1920.webp",
-    "vimeo": "https://vimeo.com/picturial/tristan",
-    "lecteur": "https://player.vimeo.com/video/1164957316?h=8c1cfa0fbf",
-    "slug": "tristan",
-    "affiche": "assets/img/tristan/affiche.jpg",
-    "synopsis": "Après des décennies de mariage, Marie-Luce et Bernard, catholiques traditionnels à la libido jadis fringante, font face à une usure de leur couple. Marie-Luce est persuadée que si leur fils Tristan quittait le nid, elle pourrait retrouver son mari. Mais celui-ci, tel un vampire qui s’accroche, ne semble pas décidé à prendre son envol.",
-    "galerie": [
-      {
-        "image": "assets/img/tristan/tristan_01_web.jpg",
-        "alt": "Marie-Luce et Bernard se font face à table."
-      },
-      {
-        "image": "assets/img/tristan/tristan_02_web.jpg",
-        "alt": "Tristan assis près d’une lampe allumée."
-      },
-      {
-        "image": "assets/img/tristan/tristan_06_web.jpg",
-        "alt": "Deux personnages se retournent dans le salon."
-      },
-      {
-        "image": "assets/img/tristan/tristan_07_web.jpg",
-        "alt": "Tristan et Marie-Luce face à face."
-      },
-      {
-        "image": "assets/img/tristan/tristan_08_web.jpg",
-        "alt": "Le dîner aux chandelles."
-      },
-      {
-        "image": "assets/img/tristan/tristan_09_web.jpg",
-        "alt": "Les convives réunis autour de la table."
-      }
-    ],
-    "duree": "14 min",
-    "parcours": {
-      "titre": "Prix et sélections",
-      "entrees": [
-        "Piranha Alien d’or du court métrage préféré du public — Festival du film fantastique de Rouen, 2025",
-        "24 Risas por Segundo — Mexique, 2025",
-        "Festival du film de demain — Vierzon, 2025",
-        "Comicron Film Festival — Italie, 2025",
-        "FantaElx — Espagne, 2025",
-        "Festival Mauvais Tours — Tours, 2026"
-      ]
-    },
-    "annee": 2024,
-    "realisation": "Mallory Grolleau"
-  },
-  {
     "titre": "Objet (re)trouvé",
     "genre": "Documentaire",
     "mention": "France Design Week",
@@ -196,5 +144,66 @@ const films = [
     "duree": "6 min",
     "annee": 2025,
     "realisation": "Philippe Beyer-Hirsch"
+  },
+  {
+    "titre": "Tristan",
+    "genre": "Fiction",
+    "mention": "Un film de Mallory Grolleau",
+    "description": "",
+    "image": "assets/img/poster-tristan-1920.webp",
+    "vimeo": "https://vimeo.com/picturial/tristan",
+    "lecteur": "https://player.vimeo.com/video/1164957316?h=8c1cfa0fbf",
+    "slug": "tristan",
+    "affiche": "assets/img/tristan/affiche.jpg",
+    "synopsis": "Après des décennies de mariage, Marie-Luce et Bernard, catholiques traditionnels à la libido jadis fringante, font face à une usure de leur couple. Marie-Luce est persuadée que si leur fils Tristan quittait le nid, elle pourrait retrouver son mari. Mais celui-ci, tel un vampire qui s’accroche, ne semble pas décidé à prendre son envol.",
+    "galerie": [
+      {
+        "image": "assets/img/tristan/tristan_01_web.jpg",
+        "alt": "Marie-Luce et Bernard se font face à table."
+      },
+      {
+        "image": "assets/img/tristan/tristan_02_web.jpg",
+        "alt": "Tristan assis près d’une lampe allumée."
+      },
+      {
+        "image": "assets/img/tristan/tristan_06_web.jpg",
+        "alt": "Deux personnages se retournent dans le salon."
+      },
+      {
+        "image": "assets/img/tristan/tristan_07_web.jpg",
+        "alt": "Tristan et Marie-Luce face à face."
+      },
+      {
+        "image": "assets/img/tristan/tristan_08_web.jpg",
+        "alt": "Le dîner aux chandelles."
+      },
+      {
+        "image": "assets/img/tristan/tristan_09_web.jpg",
+        "alt": "Les convives réunis autour de la table."
+      }
+    ],
+    "duree": "14 min",
+    "parcours": {
+      "titre": "Prix et sélections",
+      "entrees": [
+        "Piranha Alien d’or du court métrage préféré du public — Festival du film fantastique de Rouen, 2025",
+        "24 Risas por Segundo — Mexique, 2025",
+        "Festival du film de demain — Vierzon, 2025",
+        "Comicron Film Festival — Italie, 2025",
+        "FantaElx — Espagne, 2025",
+        "Festival Mauvais Tours — Tours, 2026"
+      ]
+    },
+    "annee": 2024,
+    "realisation": "Mallory Grolleau"
   }
+];
+
+const carouselFilms = [
+  films[0],
+  {
+    titre: 'Messes basses à voix haute',
+    image: 'assets/img/poster-messes-basses-a-voix-haute-1920.webp'
+  },
+  ...films.slice(1)
 ];

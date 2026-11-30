@@ -22,7 +22,8 @@ player.addEventListener('close', () => screenArea.replaceChildren());
 const wrapper = document.querySelector('.swiper-wrapper');
 const images = document.querySelector('#images');
 const pages = document.querySelector('#pages');
-films.forEach(({ titre, genre, mention, description, slug, image: source }, index) => {
+carouselFilms.forEach((film, index) => {
+  const { titre, genre, mention, description, slug, lecteur, image: source } = film;
   const frame = document.createElement('div');
   const image = new Image();
   image.src = source;
@@ -32,15 +33,20 @@ films.forEach(({ titre, genre, mention, description, slug, image: source }, inde
   const slide = document.createElement('article');
   slide.className = 'swiper-slide';
   slide.innerHTML = '<div class="copy"><p class="kind"></p><h2></h2><p class="meta"></p><div class="actions"><button type="button" class="watch" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Voir le film</button><a class="info">En savoir plus <span aria-hidden="true">↗</span></a></div></div>';
-  slide.querySelector('.kind').textContent = genre;
+  slide.querySelector('.kind').textContent = genre ?? '';
   slide.querySelector('h2').textContent = titre;
-  slide.querySelector('.meta').textContent = mention;
-  slide.querySelector('.info').href = '#film/' + slug;
+  slide.querySelector('.meta').textContent = mention ?? '';
+  const info = slide.querySelector('.info');
+  if (slug) info.href = '#film/' + slug;
+  else info.remove();
   const watch = slide.querySelector('.watch');
-  watch.setAttribute('aria-label', 'Voir le film « ' + titre + ' »');
-  watch.addEventListener('click', () => {
-    openPlayer(films[index]);
-  });
+  if (lecteur) {
+    watch.setAttribute('aria-label', 'Voir le film « ' + titre + ' »');
+    watch.addEventListener('click', () => openPlayer(film));
+  } else {
+    watch.remove();
+  }
+  if (!slug && !lecteur) slide.querySelector('.actions').remove();
   if (description?.trim()) {
     const summary = document.createElement('p');
     summary.className = 'description';
@@ -67,7 +73,7 @@ function sync(swiper) {
   }
   Array.from(pages.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
   Array.from(wrapper.children).forEach(slide => slide.setAttribute('aria-hidden', String(Number(slide.dataset.swiperSlideIndex) !== index)));
-  document.querySelector('#status').textContent = films[index].titre + ', film ' + (index + 1) + ' sur ' + films.length;
+  document.querySelector('#status').textContent = carouselFilms[index].titre + ', film ' + (index + 1) + ' sur ' + carouselFilms.length;
 }
 const slider = new Swiper('.swiper', {
   slidesPerView:'auto', loop:true, speed:matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 640,
@@ -212,6 +218,8 @@ for (const film of [...films].sort((a,b) => b.annee - a.annee)) {
   document.querySelector((film.genre === 'Fiction' ? '#films' : '#documentaires') + ' .catalog-grid').append(card);
 }
 
+const homeTitle = document.title;
+
 function route() {
   const film = films.find(item => location.hash === '#film/' + item.slug);
   if (player.open) player.close();
@@ -230,12 +238,12 @@ function route() {
     window.scrollTo(0,0);
     return;
   }
-  document.title = film ? film.titre + ' — Picturial' : 'Picturial — Les films';
+  document.title = film ? film.titre + ' — Picturial' : homeTitle;
   if (!film) {
     window.scrollTo(0,0);
     if (detailFilm) {
       slider.update();
-      slider.slideToLoop(films.indexOf(detailFilm), 0);
+      slider.slideToLoop(carouselFilms.indexOf(detailFilm), 0);
       wrapper.querySelector('a[href="#film/' + detailFilm.slug + '"]').focus({preventScroll:true});
     }
     return;
